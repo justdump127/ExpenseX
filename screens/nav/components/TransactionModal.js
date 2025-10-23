@@ -6,7 +6,7 @@ import TMCategoris from "./TMCategoris";
 
 const STORAGE_KEY = "transactions";
 
-export default function TransactionModal({ modalVisible, setModalVisible, onSave }) {
+export default function TransactionModal({ modalVisible, setModalVisible, onSave, selectedDateKey }) {
     const [type, setType] = useState("expense");
     const [category, setCategory] = useState("");
     const [amount, setAmount] = useState("");
@@ -16,8 +16,8 @@ export default function TransactionModal({ modalVisible, setModalVisible, onSave
     const [isIncludedInTotal, setIsIncludedInTotal] = useState(true);
     const [imageUrl, setImageUrl] = useState("https://notebook-covers.s3.us-west-2.amazonaws.com/d7b60dc582c57e0ba5043bd4be90a158");
 
-    
-    
+
+
     const handleSave = async () => {
         if (!amount.trim()) {
             Alert.alert("Enter a valid amount");
@@ -27,7 +27,19 @@ export default function TransactionModal({ modalVisible, setModalVisible, onSave
             Alert.alert("Enter a valid category");
             return;
         }
-        const now = new Date();
+
+        console.log("Saving transaction for date key:", selectedDateKey);
+
+        // const dateString = "21/10/2025";
+
+        // Split the string into parts
+        const [day, month, year] = selectedDateKey.split("/");
+
+        // Create a new Date object (note: months are 0-indexed in JS)
+        const now = new Date(year, month-1 , day);
+        // const now = new Date(selectedDateKey); 
+        console.log("Transaction date:", now.toLocaleDateString());
+
         const dateKey = now.toLocaleDateString();
         const newTransaction = {
             type,

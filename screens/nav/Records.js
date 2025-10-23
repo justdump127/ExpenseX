@@ -72,7 +72,7 @@ export default function Records() {
         setCurrentDate(new Date(year, month + 1, 1));
         // setSelectedDate(1);
     };
-
+ 
     // Helper to get full date string
     const getFullDateString = (date) => {
         if (!date) return null;
@@ -80,6 +80,7 @@ export default function Records() {
     };
 
     const selectedDateKey = getFullDateString(selectedDate);
+    console.log("Selected Date Key:", selectedDateKey);
     const selectedDayData = data[selectedDateKey];
 
     return (
@@ -118,7 +119,7 @@ export default function Records() {
                             style={[
                                 styles.dateBox,
                                 isSelected && styles.selectedBox,
-                                { elevation: 6 },
+                                // { elevation: 6 },
                                 !date && { borderWidth: 0, elevation: 0 }, // no border for empty slots
                             ]}
 
@@ -139,7 +140,7 @@ export default function Records() {
                             {/* {hasData ? <Text style={{ fontSize: 10, color: "green" }}>●</Text> : null} */}
                             {/* Show total for the day */}
                             {hasData ? (
-                                <Text style={{ fontSize: 13, textAlign: "center", paddingTop: 2, color: data[fullDateKey].total >= 0 ? "green" : "#be1515ff" }}>
+                                <Text style={{ fontSize: 13, textAlign: "center", paddingTop: 2, color: data[fullDateKey].total >= 0 ? "#208f5bff" : "#be1515ff" }}>
                                     {data[fullDateKey].total >= 0 ? `₹${data[fullDateKey].total}` : `-₹${Math.abs(data[fullDateKey].total)}`}
                                 </Text>
                             ) : null}
@@ -163,7 +164,7 @@ export default function Records() {
                     <Text style={{ fontSize: 16, fontWeight: '600' }}>No date selected</Text>
                 )}
                 <Text style={{ fontSize: 15, fontWeight: '600' }}>TOTAL:
-                    <Text style={{ fontSize: 15, fontWeight: '600', color: selectedDayData ? (selectedDayData.total >= 0 ? "#265f3aff" : "#b43029ff") : "#000" }}>
+                    <Text style={{ fontSize: 15, fontWeight: '600', color: selectedDayData ? (selectedDayData.total >= 0 ? "#208f5bff" : "#b43029ff") : "#000" }}>
                         {selectedDayData ? selectedDayData.total > 0 ? ` ₹${selectedDayData.total}` : ` -₹${Math.abs(selectedDayData.total)}` : 0}
                     </Text>
                 </Text>
@@ -196,7 +197,7 @@ export default function Records() {
             </TouchableOpacity>
 
             {/* TransactionModal usage should be controlled by state, example below */}
-            <TransactionModal modalVisible={modalVisible} setModalVisible={setModalVisible} />
+            <TransactionModal modalVisible={modalVisible} setModalVisible={setModalVisible} selectedDateKey={selectedDateKey}/>
         </View>
     );
 }
@@ -246,10 +247,10 @@ const styles = StyleSheet.create({
         height: 50,
         backgroundColor: "#ffffffff",
         borderWidth: 1,
-        borderColor: "#cccccc89",
+        borderColor: "#ccc",
         margin: 2,
         // borderRadius: 6,
-        elevation: 2,              //  hides the top header box
+        // elevation: 2,              //  hides the top header box
         
     },
     dateText: {
@@ -263,7 +264,7 @@ const styles = StyleSheet.create({
     },
     selectedText: {
         color: "#fff",
-        fontWeight: "bold",
+        // fontWeight: "bold",
     },
 
     rcHeader: {

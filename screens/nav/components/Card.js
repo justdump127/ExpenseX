@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   income: {
     fontSize: 15,
     // fontWeight: "bold",
-    color: "#265f3aff",
+    color: "#208f5bff",
     fontWeight: '600'
   },
 });

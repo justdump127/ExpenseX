@@ -27,7 +27,7 @@ const AccountCard = ({ title, value, imageUrl }) => {
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.value}>
             Balance : {""}
-            <Text style={[value >= 0 ? { color: "#107503ff" } : { color: "#bb0303ff" }]}>{value >= 0 ? ` ₹${value}` : ` -₹${Math.abs(value)}`}</Text></Text>
+            <Text style={[value >= 0 ? { color: "#208f5bff" } : { color: "#bb0303ff" }]}>{value >= 0 ? ` ₹${value}` : ` -₹${Math.abs(value)}`}</Text></Text>
         </View>
       </View>
       <View style={styles.rightSide}>
@@ -60,9 +60,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     // padding: 14,
     borderWidth: 1,
-    borderColor: "#cccccc8a",
+    borderColor: "#ccc",
     backgroundColor: "#ffffffff",
-    elevation: 2, // Shadow for Android
+    // elevation: 2, // Shadow for Android
   },
   leftSide: {
     display: "flex",

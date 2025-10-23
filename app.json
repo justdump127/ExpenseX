@@ -1,12 +1,12 @@
 {
   "expo": {
     "name": "ExpenseX",
-    "slug": "Track your expenses, stay in control of your money",
+    "slug": "Track_your_expenses",
     "version": "1.0.0",
     "icon": "./assets/logo.png",
     "extra": {
       "eas": {
-        "projectId": "d2ce2d98-4356-42d1-9014-4d161adfe65c"
+        "projectId": "a7d15368-f1ca-4805-b0f7-590fc1f83b33"
       }
     }
   }

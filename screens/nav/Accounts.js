@@ -115,7 +115,7 @@ export default function Accounts() {
       {/* Black Box - 25% of screen */}
       <View style={styles.overallContainer}>
         <Text style={styles.overallText}>Total Balance</Text>
-        <Text style={styles.balance}>
+        <Text style={[styles.balance, { color: totalBalance >= 0 ? "#208f5bff" : "#bb0303ff" }]}>
           {totalBalance > 0
             ? `₹${totalBalance}`
             : `-₹${Math.abs(totalBalance)}`}
@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
   },
   balance: {
     fontSize: 22,
-    color: "#107503",
+    color: "#208f5bff",
     fontWeight: "bold",
   },
   header: {
